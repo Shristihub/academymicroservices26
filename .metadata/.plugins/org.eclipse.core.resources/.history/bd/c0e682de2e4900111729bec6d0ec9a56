@@ -1,0 +1,35 @@
+package com.productinventory.service;
+
+
+import org.springframework.stereotype.Service;
+
+import com.productinventory.model.InventoryDto;
+import com.productinventory.repository.IInventoryRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class InventoryServiceImpl implements IInventoryService{
+	
+	private final IInventoryRepository repository;
+	private final ModelMapper mapper;
+
+	@Override
+	public String addStock(InventoryDto inventoryDto) {
+		return null;
+	}
+
+	@Override
+	public String updateStock(int productId, int stock, String type) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int checkStock(int productId) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+}

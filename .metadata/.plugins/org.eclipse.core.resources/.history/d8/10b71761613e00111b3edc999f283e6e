@@ -1,0 +1,5 @@
+package com.productview.model;
+
+public class Category {
+
+}

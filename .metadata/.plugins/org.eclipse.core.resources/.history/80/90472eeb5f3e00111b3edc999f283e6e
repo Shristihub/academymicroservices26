@@ -1,0 +1,7 @@
+package com.productview.model;
+
+public enum OfferType {
+	
+	CASHBACK,NOCOSTEMI,BANKOFFER,PARTNEROFFER
+
+}

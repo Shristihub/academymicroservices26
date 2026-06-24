@@ -1,0 +1,40 @@
+package com.productview.config;
+
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.web.client.RestClient;
+
+@Configuration
+public class AppConfig {
+	
+	
+	// plain RestCLient
+	// used by Eureka- HttpClient to connect to http://localhost:8761
+	@Bean
+	@Primary
+	RestClient RestClient() {
+		return RestClient.builder().build();
+	}
+	
+//	ViewService -> communicates to CatalogService
+//	ViewService - LoadBalncedInterceptor ->take sthe url product-catalog 
+//	-> Look up for product-catalogin registry- resolves to an app ip 8081
+	
+//	use this bean for service to service communication
+	@Bean
+	@LoadBalanced
+	RestClient loadBalancedRestClient() {
+		return RestClient.builder().build();
+	}
+
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,38 @@
+package com.productview.controllers;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.productview.model.Product;
+import com.productview.service.ICatalogViewService;
+
+@RestController
+@RequestMapping("/catalogview-service/v1")
+public class CatalogViewController {
+	
+	private ICatalogViewService viewService;
+
+	@GetMapping("/catalogview")
+	ResponseEntity<List<Product>> viewAllProducts() {
+		return ResponseEntity.ok(viewService.getAllProducts());
+	}
+	@GetMapping("/catalogview/category/{category}")
+	ResponseEntity<List<Product>> viewByCategory(@PathVariable String category) {
+		List<Product> products = viewService.getByCategory(category);
+		return products;
+	}
+
+	ResponseEntity<List<Product>> viewByColor(String color) {
+		return null;
+	}
+
+	ResponseEntity<Product> viewById(int productId) {
+		return null;
+	}
+
+}

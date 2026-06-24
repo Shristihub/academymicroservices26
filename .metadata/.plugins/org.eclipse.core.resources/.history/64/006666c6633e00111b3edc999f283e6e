@@ -1,0 +1,36 @@
+package com.productview.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.productview.model.Product;
+
+@Service
+public class CatalogViewServiceImpl implements ICatalogViewService{
+
+	@Override
+	public List<Product> getAllProducts() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Product> getByColor(String color) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Product> getByCategory(String category) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Product getById(int productId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

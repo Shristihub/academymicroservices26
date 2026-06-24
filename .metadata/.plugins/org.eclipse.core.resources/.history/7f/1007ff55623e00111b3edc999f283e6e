@@ -1,0 +1,5 @@
+package com.productview.controllers;
+
+public class CatalogViewController {
+
+}

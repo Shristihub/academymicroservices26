@@ -1,0 +1,48 @@
+package com.productinventory.service;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.productinventory.model.Inventory;
+import com.productinventory.model.InventoryDto;
+import com.productinventory.respository.IInventoryRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class InventoryServiceImpl implements IInventoryService{
+	
+	private final IInventoryRepository repository;
+	private final ModelMapper mapper;
+
+	@Override
+	public String addStock(InventoryDto inventoryDto) {
+		// dto to entity
+		Inventory inventory = mapper.map(inventoryDto, Inventory.class);
+		//save entity
+		repository.save(inventory);
+		//return message
+		return "Stock added successfully";
+	}
+
+	@Override
+	public String updateStock(int productId, int stock, String type) {
+		//check if productid is in the table
+		// if yes get the product else throw exception
+		repository.findByProductId(productId)
+		          .orElseThrow(()-> new RuntimeException("invalid id"));
+		
+		// now get the stock of the product
+		//based on the type ("i", "d" /"a","r")
+		//either update stock or decrement stock
+		return "Stock updated";
+	}
+
+	@Override
+	public Integer checkStock(int productId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

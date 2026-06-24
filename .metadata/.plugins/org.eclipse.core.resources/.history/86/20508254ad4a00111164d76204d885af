@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: product-catalog
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+# http://localhost:9000/catalog/products ===> http://product-catalog/catalog-service/v1/products
+          - id: catalog-service
+            uri: lb://product-catalog
+            predicates:
+             - Path= /catalog/**
+            filters:
+             - AddRequestHeader=X-catalog-header,productcatalog
+             - AddResponseHeader=X-catalog-responsetime,"#{T(java.time.LocalDate).now()}"
+             - RewritePath=/catalog/(?<segment>.*),/catalog-service/v1/${segment}	
+
+# http://localhost:9000/catalogview/products	 ====> http://product-catalogview/catalogview-service/v1/products
+          - id: catalogview-service
+            uri: lb://product-catalogview
+            predicates:
+            - Path= /catalogview/**
+            filters:
+            - AddRequestHeader=X-catalogview-header, viewofproductcatalog
+            - AddResponseHeader=X-catalogview-responsetime,"#{T(java.time.LocalDateTime).now()}"
+            - RewritePath=/catalogview/(?<segment>.*),/catalogview-service/v1/${segment}  
+
+# http://localhost:9000/inventory-service/v1/checkstock/productId/1			 
+          - id: inventory-service
+            uri: lb://product-inventory
+            predicates:
+             - Path= /inventory-service/v1/**
+server:
+  port: 9000

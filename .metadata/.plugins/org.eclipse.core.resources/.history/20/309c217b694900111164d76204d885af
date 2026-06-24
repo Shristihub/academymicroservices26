@@ -1,0 +1,63 @@
+package com.productinventory.service;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+import com.productinventory.config.AppConfig;
+import com.productinventory.exception.ProductNotFoundException;
+import com.productinventory.model.Inventory;
+import com.productinventory.model.InventoryDto;
+import com.productinventory.respository.IInventoryRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class InventoryServiceImpl implements IInventoryService {
+
+    private final AppConfig appConfig;
+
+	private final IInventoryRepository repository;
+	private final ModelMapper mapper;
+
+
+	@Override
+	public String addStock(InventoryDto inventoryDto) {
+		System.out.println(inventoryDto);
+		// dto to entity
+		Inventory inventory = mapper.map(inventoryDto, Inventory.class);
+		// save entity
+		repository.save(inventory);
+		// return message
+		return "Stock added successfully";
+	}
+
+	@Override
+	public String updateStock(int productId, int quantity, String type) {
+		// check if productid is in the table
+		// if yes get the inventory else throw exception
+		Inventory inventory = repository.findByProductId(productId)
+				.orElseThrow(() -> new ProductNotFoundException("invalid id"));
+		// now get the stock of the product
+		int existingStock = inventory.getStock();
+		// based on the type ("i", "d" /"a","r")
+		if (type.equals("a")) {
+			// add the quantity to the existing stock and set to the inventory
+			inventory.setStock(existingStock + quantity);
+		} else
+			// reduce the quantity from the existing stock and set to the inventory
+			inventory.setStock(existingStock - quantity);
+		return "Stock updated";
+	}
+
+	@Override
+	public Integer checkStock(int productId) {
+		// check if productid is in the table
+		// if yes get the inventory else throw exception
+		Inventory inventory = repository.findByProductId(productId)
+				.orElseThrow(() -> new ProductNotFoundException("invalid id"));
+		// now get the stock of the product
+		int stock = inventory.getStock();
+		return stock;
+	}
+
+}

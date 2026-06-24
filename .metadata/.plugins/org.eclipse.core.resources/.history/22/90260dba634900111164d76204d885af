@@ -1,0 +1,14 @@
+package com.productinventory.service;
+
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.productinventory.model.InventoryDto;
+
+public interface IInventoryService {
+
+	String addStock(InventoryDto inventoryDto);
+	String updateStock(int productId,int stock,String type);
+	Integer checkStock(int productId);
+}

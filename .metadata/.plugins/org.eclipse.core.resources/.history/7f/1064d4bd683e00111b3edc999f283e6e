@@ -1,0 +1,62 @@
+package com.productview.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+import com.productview.model.Product;
+
+@Service
+public class CatalogViewServiceImpl implements ICatalogViewService{
+	
+   private String BASEURL="http://product-catalog/catalog-service/v1/products";
+   
+   @Autowired
+   @Qualifier("loadBalancedRestClient") // to choose the loadbalanced bean
+   private RestClient restClient;
+	
+	@Override
+	public List<Product> getAllProducts() {
+//		http://localhost:8081/catalog-service/v1/products
+		
+		return restClient.get()
+		          .uri(BASEURL)
+		          .retrieve()
+		          .body(new ParameterizedTypeReference<>() {});
+	}
+
+	@Override
+	public List<Product> getByColor(String color) {
+//		http://localhost:8081/catalog-service/v1/products/color?color=black
+		return restClient.get()
+		          .uri(BASEURL.concat("/color?color={color}"),color)
+		          .retrieve()
+		          .body(new ParameterizedTypeReference<>() {});
+	}
+
+	@Override
+	public List<Product> getByCategory(String category) {
+//		http://localhost:8081/catalog-service/v1/products/category/Electronics
+		return restClient.get()
+		          .uri(BASEURL.concat("/category/{category}"),category)
+		          .retrieve()
+		          .body(new ParameterizedTypeReference<>() {});
+	}
+
+	@Override
+	public Product getById(int productId) {
+//		http://localhost:8081/catalog-service/v1/products/productId/1
+		return restClient.get()
+		          .uri(BASEURL.concat("/productId/{productId}"),productId)
+		          .retrieve()
+		          .body(Product.class);
+	}
+
+}
+
+
+

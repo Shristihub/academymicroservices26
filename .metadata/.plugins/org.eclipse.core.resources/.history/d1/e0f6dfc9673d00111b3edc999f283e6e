@@ -1,0 +1,10 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:   #pass the url of git repo
+          uri: https://github.com/Shristihub/academymicrorepo26.git

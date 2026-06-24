@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="java.lang.Class">
+		<list key="findhistory">
+			<item value="RestClient.Builder"/>
+			<item value="build()"/>
+			<item value="meth"/>
+			<item value="statuscode"/>
+			<item value="Builder"/>
+		</list>
+	</section>
+</section>

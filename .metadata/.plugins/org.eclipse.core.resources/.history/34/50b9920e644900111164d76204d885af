@@ -1,0 +1,5 @@
+package com.productinventory.config;
+
+public class AppConfig {
+
+}

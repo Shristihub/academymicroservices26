@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: product-inventory
+#provide url of config server
+  config:
+    import: configserver:http://localhost:8888
+
+server:
+  port: 8085
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

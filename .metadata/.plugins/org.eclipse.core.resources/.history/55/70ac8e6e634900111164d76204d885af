@@ -1,0 +1,39 @@
+package com.productinventory.controllers;
+
+import org.springframework.cloud.context.config.annotation.RefreshScope;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.productinventory.model.InventoryDto;
+
+@RestController
+@RequestMapping("/inventory-service/v1")
+@RefreshScope
+public class InventoryController {
+
+	@PostMapping("/inventories")
+	 ResponseEntity<String> addStock(@RequestBody InventoryDto inventoryDto){
+		 return null;
+	 }
+	
+	@GetMapping("/inventories")
+	 ResponseEntity<String> updateStock(
+			 @RequestParam int productId,
+			 @RequestParam int stock,
+			 @RequestParam String type){
+		 return null;
+	 }
+	
+	@PostMapping("/inventories")
+	 ResponseEntity<String> addStock(@RequestBody InventoryDto inventoryDto){
+		 return null;
+	 }
+	
+	
+	
+}

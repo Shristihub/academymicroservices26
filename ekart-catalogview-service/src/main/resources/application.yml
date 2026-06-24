@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: product-catalogview
+ 
+server:
+  port: 8082
+
+#management.endpoints.web.exposure.include="*"
+#management.health.circuitbreakers.enabled=true
+#management.endpoint.health.show-details=always
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    circuitbreakers:
+      enabled: true
+    ratelimiters:
+      enabled: true 
+  endpoint:
+    retryevents:
+      enabled: true
+    health:
+      show-details: always
+
+#configuration for resilence
+
+resilience4j:
+ circuitbreaker:
+    circuit-breaker-aspect-order: 1
+    instances:
+     catalog-service:
+       sliding-window-type: COUNT_BASED
+       failure-rate-threshold: 50 # if 50% fails open the circuit
+       minimum-number-of-calls: 5 #minimum no of calls before checking failure rate 
+       automatic-transition-from-open-to-half-open-enabled: true
+       wait-duration-in-open-state: 5s #wait 5s before going to open state
+       permitted-number-of-calls-in-half-open-state: 3 # allow 3 requests to make the call
+       sliding-window-size: 10 #how many requests will be monitored
+       register-health-indicator: true
+       record-exceptions:
+        - feign.FeignException
+        - feign.FeignException$ServiceUnavailable
+        - org.springframework.web.client.RestClientException
+        - java.net.ConnectException
+        - java.io.IOException
+        - java.lang.Exception     
+ retry:
+    retry-aspect-order: 2  # higher number higher priority
+    instances:
+      catalog-service:
+       # Maximum number of attempts (including the initial call as the first attempt)
+        max-attempts: 3
+       # Fixed wait duration between retry attempts
+        wait-duration: 500ms
+        retry-exceptions:
+         - java.lang.IllegalStateException
+         - org.springframework.web.client.RestClientException
+         - java.lang.RuntimeException
+        ignore-exceptions:
+         - io.github.resilience4j.ratelimiter.RequestNotPermitted
+ ratelimiter:
+    rate-limiter-aspect-order: 3  # higher number higher priority --called first
+    instances:
+      catalog-service:
+       limit-for-period: 5 #number of requests allowed
+       limit-refresh-period: 10s # duration after which requests are allowed
+       timeout-duration: 0s #duration to wait when it is full
+       event-consumer-buffer-size: 100
+       subscribe-for-events: true  #mandatory to check events

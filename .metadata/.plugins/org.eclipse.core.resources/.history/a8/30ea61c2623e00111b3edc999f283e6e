@@ -1,0 +1,5 @@
+package com.productview.service;
+
+public interface ICatalogViewService {
+
+}
